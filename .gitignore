@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+
+.venv/
+venv/
+env/
+
+reports/*.md
+reports/*.txt
+reports/*.json
+reports/*.html
+
+.DS_Store
+Thumbs.db

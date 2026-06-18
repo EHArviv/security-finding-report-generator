@@ -1,0 +1,41 @@
+name: Python Check
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  python-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Check Python syntax
+        run: python -m py_compile src/finding_report_generator.py
+
+      - name: Run unit tests
+        run: python -m unittest discover -s tests
+
+      - name: Run report generator
+        run: |
+          python src/finding_report_generator.py \
+            --title "Missing Content-Security-Policy Header" \
+            --finding-type missing_security_header \
+            --asset "https://example.com" \
+            --severity Medium \
+            --likelihood Medium \
+            --impact Medium \
+            --description "The application does not return a Content-Security-Policy header in the HTTP response." \
+            --evidence "Content-Security-Policy header was not found in the HTTP response." \
+            --business-impact "Missing CSP may increase the impact of client-side injection vulnerabilities." \
+            --template bug_bounty \
+            --format all

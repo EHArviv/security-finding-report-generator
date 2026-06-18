@@ -1,0 +1,12 @@
+python src/finding_report_generator.py \
+  --title "Missing Content-Security-Policy Header" \
+  --finding-type missing_security_header \
+  --asset "https://example.com" \
+  --severity Medium \
+  --likelihood Medium \
+  --impact Medium \
+  --description "The application does not return a Content-Security-Policy header in the HTTP response." \
+  --evidence "Content-Security-Policy header was not found in the HTTP response." \
+  --business-impact "Missing CSP may increase the impact of client-side injection vulnerabilities." \
+  --template bug_bounty \
+  --format all
